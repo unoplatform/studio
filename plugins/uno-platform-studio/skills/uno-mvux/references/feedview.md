@@ -25,7 +25,7 @@ Every `FeedView` over a list writes all four, on every page and not only the fir
 
 | State | Template | Shows |
 |---|---|---|
-| Loading | `ProgressTemplate` | A progress ring or placeholder rows, where the list will be |
+| Loading | `SkeletonFeedViewStyle` with Toolkit and Uno.Extensions 8.1.0-dev.42+ (`references/feedview-skeleton.md`), else `ProgressTemplate` | Placeholders shaped like the content, or a progress ring where the list will be |
 | Empty | `NoneTemplate` | What is missing and the action that adds the first one |
 | No match | `NoneTemplate` | The search or filter that matched nothing, and Clear |
 | Error | `ErrorTemplate` | What failed, in the user's words, and Retry (`Refresh` through `ElementName`, as above) |
@@ -77,6 +77,7 @@ Key page:
 
 ## Related Skills
 
+- `references/feedview-skeleton.md` — Skeleton placeholders instead of a `ProgressTemplate`
 - `references/feed-basics.md` — Creating feeds
 - `references/state-basics.md` — Creating mutable states
 - `references/listfeed.md` — Reactive collections

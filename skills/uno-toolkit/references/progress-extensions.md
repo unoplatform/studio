@@ -3,7 +3,7 @@
 ## Key Principles (Stable)
 
 - `utu:ProgressExtensions.IsActive` — attached boolean property (there is no `IsExecuting`; that name belongs to `ILoadable`) on a parent element that toggles all `ProgressRing` and `ProgressBar` controls in its sub-visual-tree
-- Acts on `ProgressRing.IsActive` and `ProgressBar.IsIndeterminate` properties of descendant controls
+- Acts on `ProgressRing.IsActive` and `ProgressBar.IsIndeterminate` properties of descendant controls, and pauses or resumes the shimmer of every `SkeletonView` (`references/skeletonview.md`)
 - XAML namespace: `xmlns:utu="using:Uno.Toolkit.UI"`
 
 ## Docs, for what this page does not cover

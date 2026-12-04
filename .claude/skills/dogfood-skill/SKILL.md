@@ -18,7 +18,7 @@ Paths below are relative to the repo root. `<scratch>` is this session's scratch
 
 - Find the newest `Uno.Sdk` that the pages target: `curl -s https://api.nuget.org/v3-flatcontainer/uno.sdk/index.json`.
 - The Extensions, Toolkit and Themes versions it pins are in the nupkg at `targets/netstandard2.0/packages.json`, as `"group": "...", "version": "..."` entries. Download it into `<scratch>` and grep there.
-- The installed `unoapp` template may scaffold an older SDK. The builder sets `Uno.Sdk` in `global.json` → `msbuild-sdks`. The versions it really got are in `obj/project.assets.json`.
+- The installed `unoapp` template may scaffold an older SDK. The builder sets `Uno.Sdk` in `global.json` → `msbuild-sdks`. Confirm the SDK with `dotnet msbuild <app>.csproj -getProperty:UnoSdkVersion`. The package versions it really got are in `obj/project.assets.json`, which has no Uno.Sdk entry.
 - Check that `dotnet --list-sdks` has the SDK that the template's TFM needs.
 
 ## 3. Check the claims against the packages (you, while step 4 runs)

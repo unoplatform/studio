@@ -6,7 +6,7 @@
 - `Source` property binds to the feed/state: `Source="{Binding MyFeed}"`
 - Inside templates, access the data via `{Binding Data}` (e.g., `{Binding Data.Name}`)
 - The default `<DataTemplate>` content child acts as the `ValueTemplate`
-- FeedView automatically provides a `Refresh` command — no need to create one manually. In the value template, bind `Command="{Binding Refresh}"`. `ErrorTemplate` and `ProgressTemplate` get the exception and the progress flag as their DataContext, not the `FeedViewState`, so `{Binding Refresh}` there binds to nothing and the button does nothing: name the `FeedView` and bind `Command="{Binding Refresh, ElementName=MyFeedView}"`
+- FeedView automatically provides a `Refresh` command — no need to create one manually. In the value template, bind `Command="{Binding Refresh}"`. `ErrorTemplate` and `ProgressTemplate` get the exception and the progress flag as their DataContext, not the `FeedViewState`, so `{Binding Refresh}` there binds to nothing and the button does nothing: name the `FeedView` and bind `Command="{Binding Refresh, ElementName=MyFeedView}"`. `Refresh` reloads only a feed that a refresh reaches (`references/feed-basics.md`); on a feed derived from an `IState` the button disables itself and nothing reloads
 - FeedView handles all state transitions (loading → value → error) without code-behind
 - A list inside a FeedView needs no code-behind either: the tapped row comes from the selection state (`references/selection.md`) and more rows from the paginated feed (`references/pagination.md`), not from `ItemClick`, `SelectionChanged` or scroll handlers in the page's `.xaml.cs`
 
@@ -25,7 +25,7 @@ Every `FeedView` over a list writes all four, on every page and not only the fir
 
 | State | Template | Shows |
 |---|---|---|
-| Loading | `ProgressTemplate` | A progress ring or placeholder rows, where the list will be |
+| Loading | `ProgressTemplate`: with Toolkit, a `utu:SkeletonPresenter` over the value template (`references/feedview-skeleton.md`) | Placeholders shaped like the content, or a progress ring where the list will be |
 | Empty | `NoneTemplate` | What is missing and the action that adds the first one |
 | No match | `NoneTemplate` | The search or filter that matched nothing, and Clear |
 | Error | `ErrorTemplate` | What failed, in the user's words, and Retry (`Refresh` through `ElementName`, as above) |
@@ -77,6 +77,7 @@ Key page:
 
 ## Related Skills
 
+- `references/feedview-skeleton.md` — Skeleton placeholders as the loading state
 - `references/feed-basics.md` — Creating feeds
 - `references/state-basics.md` — Creating mutable states
 - `references/listfeed.md` — Reactive collections

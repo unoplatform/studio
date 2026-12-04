@@ -1,6 +1,6 @@
 # Uno Toolkit SkeletonView
 
-> **Availability:** `SkeletonView`, `SkeletonPresenter` and the `Skeleton` attached properties ship in Uno.Toolkit 11.0.1, the Toolkit of every Uno.Sdk 7.0 stable, and are absent from Toolkit 9.x and earlier. On an older Toolkit, use a `ProgressRing` instead.
+> **Availability:** `SkeletonView`, `SkeletonPresenter` and the `Skeleton` attached properties ship in Uno.Toolkit 11.0.1, the Toolkit of every Uno.Sdk 7.0 stable, and are absent from Toolkit 10.x (Uno.Sdk 6.x) and earlier. On an older Toolkit, use a `ProgressRing` instead.
 
 ## Key Principles (Stable)
 
@@ -9,8 +9,8 @@ The Toolkit **generates the placeholders from the real layout**: one rounded bar
 - XAML namespace: `xmlns:utu="using:Uno.Toolkit.UI"`
 - **Content is in the tree while loading** (bound to data that is still loading, or refreshing): wrap it in `utu:SkeletonView`.
 - **Content is not in the tree while loading** (a `LoadingView`'s `LoadingContent`, a `ProgressTemplate`, a control template): use `utu:SkeletonPresenter` with a `ContentTemplate`; it instantiates a data-less copy and derives the skeleton from it.
-- **MVUX `FeedView`**: use `SkeletonFeedViewStyle` from Uno.Extensions instead of either; the `uno-mvux` skill, `references/feedview-skeleton.md`.
-- **`IsLoading` defaults to `true`.** A `SkeletonView` with neither `IsLoading` bound nor `Source` set shimmers forever. `Source` takes an `ILoadable` (an async command, `LoadableSource`) and drives `IsLoading` from `IsExecuting`.
+- **MVUX `FeedView`**: a `SkeletonPresenter` over its value template in its `ProgressTemplate`, never a `SkeletonView` around it; the `uno-mvux` skill, `references/feedview-skeleton.md`.
+- **`IsLoading` defaults to `true`.** A `SkeletonView` with neither `IsLoading` bound nor `Source` set shimmers forever. `Source` takes an `ILoadable` (an MVUX Model method's generated command, another async command, `LoadableSource`) and drives `IsLoading` from `IsExecuting`.
 - **Empty lists get no rows unless `utu:Skeleton.PlaceholderCount` is set** on the list or an ancestor (`0` by default in a `SkeletonView`). A `SkeletonPresenter` fills the empty lists of its template with `PlaceholderCount` rows, `4` when none is set. The list needs an `ItemTemplate` (not an `ItemTemplateSelector`) that tolerates a `null` DataContext.
 - Toolkit resources must be loaded (`MaterialToolkitTheme`, `SimpleToolkitTheme`, or `ToolkitResources`), or the control has no template and shows nothing.
 

@@ -26,6 +26,7 @@ The `Feed` static class has three factories:
 
   `Feed.Async`, `ListFeed.Async` and `State.Async` all take it. Several feeds that read the same store can share one `Signal`, which the store can expose so every Model that reads it refreshes after any write.
 - **From the view**: the `FeedView`'s `Refresh` command, for example a button in its template bound to `{Binding Refresh}` (see `references/feedview.md`).
+- **A refresh reaches only `Feed.Async` and `ListFeed.Async` sources and paginated list feeds** (`references/pagination.md`), including feeds derived from them. A feed derived from an `IState` with `Select`, `SelectAsync` or `Where` ignores it: the `FeedView`'s `Refresh` button disables itself for good and nothing reloads (Extensions 8.1.0-dev.42). For a list over a state, use `SelectPaginatedAsync` on the state, which does refresh. For a single value, give the Retry button a Model command that sets the state again, for example a request record with an attempt counter.
 
 ## Key Principles (Stable)
 

@@ -1,6 +1,6 @@
 # Uno Toolkit SkeletonView
 
-> **Availability:** `SkeletonView`, `SkeletonPresenter` and the `Skeleton` attached properties ship in Uno.Toolkit 11.0.1, the Toolkit of every Uno.Sdk 7.0 stable, and are absent from Toolkit 10.x (Uno.Sdk 6.x) and earlier. On an older Toolkit, use a `ProgressRing` instead.
+> **Availability:** `SkeletonView`, `SkeletonPresenter` and `Skeleton` ship in Toolkit 11.0.1 (every stable Uno.Sdk 7.0); first 11.0 dev build: 11.0.0-dev.157. Earlier dev builds and Toolkit 10.x or older lack them; use a `ProgressRing`.
 
 ## Key Principles (Stable)
 
@@ -10,12 +10,12 @@ The Toolkit **generates the placeholders from the real layout**: one rounded bar
 - **Content is in the tree while loading** (bound to data that is still loading, or refreshing): wrap it in `utu:SkeletonView`.
 - **Content is not in the tree while loading** (a `LoadingView`'s `LoadingContent`, a `ProgressTemplate`, a control template): use `utu:SkeletonPresenter` with a `ContentTemplate`; it instantiates a data-less copy and derives the skeleton from it.
 - **MVUX `FeedView`**: a `SkeletonPresenter` over its value template in its `ProgressTemplate`, never a `SkeletonView` around it; the `uno-mvux` skill, `references/feedview-skeleton.md`.
-- **`IsLoading` defaults to `true`.** A `SkeletonView` with neither `IsLoading` bound nor `Source` set shimmers forever. `Source` takes an `ILoadable` (an MVUX Model method's generated command, another async command, `LoadableSource`) and drives `IsLoading` from `IsExecuting`.
-- **Empty lists get no rows unless `utu:Skeleton.PlaceholderCount` is set** on the list or an ancestor (`0` by default in a `SkeletonView`). A `SkeletonPresenter` fills the empty lists of its template with `PlaceholderCount` rows, `4` when none is set. The list needs an `ItemTemplate` (not an `ItemTemplateSelector`) that tolerates a `null` DataContext.
+- **`IsLoading` defaults to `true`.** A `SkeletonView` with neither `IsLoading` bound nor `Source` set shimmers forever. `Source` takes a Toolkit `ILoadable`: an MVUX generated command, your own `ILoadable`, or a `LoadableSource`. Its `IsExecuting` drives `IsLoading`. A CommunityToolkit `AsyncRelayCommand` is not an `ILoadable`; bind `IsLoading` to its `IsRunning` or to a busy flag instead.
+- **Empty lists get no rows unless `utu:Skeleton.PlaceholderCount` is set** on the list or an ancestor (`0` by default in a `SkeletonView`). A `SkeletonPresenter` fills the empty lists of its template with `PlaceholderCount` rows, `4` when none is set. Only `ListView`, `GridView`, `ItemsRepeater` and a plain `ItemsControl` get placeholder rows; `ListBox`, `FlipView` and other unsupported subclasses get none (debug log only). The list needs an `ItemTemplate` (not an `ItemTemplateSelector`) that tolerates a `null` DataContext.
 - Toolkit resources must be loaded (`MaterialToolkitTheme`, `SimpleToolkitTheme`, or `ToolkitResources`), or the control has no template and shows nothing.
 
 ```xml
-<utu:SkeletonView Source="{Binding LoadPeopleCommand}">
+<utu:SkeletonView IsLoading="{Binding IsBusy}">
     <StackPanel Spacing="8">
         <TextBlock Text="Team" utu:Skeleton.Ignore="True" />
         <ListView ItemsSource="{Binding People}"
@@ -24,7 +24,8 @@ The Toolkit **generates the placeholders from the real layout**: one rounded bar
     </StackPanel>
 </utu:SkeletonView>
 
-<utu:LoadingView Source="{Binding LoadPeopleCommand}">
+<!-- LoadPeople is an MVUX generated command (ILoadable). -->
+<utu:LoadingView Source="{Binding LoadPeople}">
     <ListView ItemsSource="{Binding People}" ItemTemplate="{StaticResource PersonRowTemplate}" />
     <utu:LoadingView.LoadingContent>
         <utu:SkeletonPresenter utu:Skeleton.PlaceholderCount="3">
@@ -65,7 +66,7 @@ There is **no** `Skeleton.IsEnabled`, `Skeleton.PlaceholderTemplate`, `SkeletonV
 
 ## Docs, for what this page does not cover
 
-Use these when the sections above do not answer the question: search, then fetch only the section you need, with the `anchor` from the search result. A whole page stays in context for the rest of the session.
+Use these when the sections above do not answer the question: search, then fetch only the section you need, with the `anchor` from the search result.
 
 ```
 uno_platform_docs_search("Uno Toolkit SkeletonView skeleton placeholders shimmer")

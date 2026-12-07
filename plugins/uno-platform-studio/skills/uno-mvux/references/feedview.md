@@ -25,7 +25,7 @@ Every `FeedView` over a list writes all four, on every page and not only the fir
 
 | State | Template | Shows |
 |---|---|---|
-| Loading | `ProgressTemplate`: with Toolkit, a `utu:SkeletonPresenter` over the value template (`references/feedview-skeleton.md`) | Placeholders shaped like the content, or a progress ring where the list will be |
+| Loading | `ProgressTemplate`: with Toolkit 11.0.1 (Uno.Sdk 7.0 stable) or later, a `utu:SkeletonPresenter` over the value template; otherwise a progress ring. The optional `SkeletonFeedViewStyle` (Extensions 8.1.0-dev.42 / Uno.Sdk 7.1.0-dev.59+) is not for lists with Retry (`references/feedview-skeleton.md`) | Placeholders shaped like the content, or a progress ring where the list will be |
 | Empty | `NoneTemplate` | What is missing and the action that adds the first one |
 | No match | `NoneTemplate` | The search or filter that matched nothing, and Clear |
 | Error | `ErrorTemplate` | What failed, in the user's words, and Retry (`Refresh` through `ElementName`, as above) |

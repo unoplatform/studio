@@ -24,7 +24,7 @@ The template ships Uno Platform artwork in `Assets/Icons/icon.svg`, `Assets/Icon
 
 - **Artwork was supplied**: replace the three files in place, keeping each file's name and canvas size.
 - **No artwork**: replace the Uno logo with a plain mark, such as the app's initial on its primary colour, and list the icon and splash screen in the report as placeholders.
-- Set the splash background to the app's own ground colour in the `.csproj` (`UnoSplashScreenBackgroundColor`, with `UnoSplashScreenDarkBackgroundColor` for dark). Uno Platform 7.0 removed the older `UnoSplashScreenColor`; use the property the project's resolved Uno.Sdk accepts, and build to confirm.
+- Set the splash background to the app's own ground colour in the `.csproj` (`UnoSplashScreenBackgroundColor`, with `UnoSplashScreenDarkBackgroundColor` for dark). These are the Uno.Sdk 7 names. From Uno.Sdk 7.0, the older `UnoSplashScreenColor` is ignored, with warning UNOB0028; Uno.Sdk 6.x has only `UnoSplashScreenColor`.
 
 These files and properties are packaged at build time, so they need a build and a start, not Hot Reload.
 

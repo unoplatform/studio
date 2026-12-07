@@ -6,7 +6,7 @@
 - The Toolkit ships no `AsyncCommand` type; the docs' `AsyncCommand` is sample code. Implement `ILoadable` on your own command, or wrap any `ILoadable` in `LoadableSource`
 - Loading content is displayed when the source is busy
 - `CompositeLoadableSource` combines multiple `ILoadable`s through its `Sources` collection (any `ILoadable`, not only `LoadableSource`)
-- `LoadingContent` — content shown during loading. It defaults to null, so put `<ProgressRing IsActive="True" />` (or a skeleton) in it or nothing appears
+- `LoadingContent` — content shown during loading. It defaults to null, so put `<ProgressRing IsActive="True" />` or a `utu:SkeletonPresenter` over the content's template in it, or nothing appears (`references/skeletonview.md`)
 - XAML namespace: `xmlns:utu="using:Uno.Toolkit.UI"`
 
 ## Docs, for what this page does not cover
@@ -36,5 +36,6 @@ uno_platform_docs_search("LoadingView howto walkthrough loading")
 
 ## Related Skills
 
+- `references/skeletonview.md` — Generated skeleton placeholders, in `LoadingContent` or around live content
 - `references/progress-extensions.md` — ProgressBar/ProgressRing loading binding
 - `references/extendedsplashscreen.md` — App startup loading

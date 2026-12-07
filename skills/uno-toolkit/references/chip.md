@@ -5,7 +5,7 @@
 - **A pill the user selects or toggles is a `Chip`**, not a rounded `Border` or a restyled `Button`: a category filter, a tag picker, a row of quick options. A read-only label such as a status tag is not selected by the user, and a `Border` stays right for it.
 - `Chip` is derived from `ToggleButton` — can be checked/unchecked
 - Styles (Material and Simple only; Cupertino ships no Chip styles), picked by what the chip does:
-  - `FilterChipStyle` — turns a filter or a choice on and off
+  - `FilterChipStyle` — turns a filter or a choice on and off. Under Material and Simple it sets `CanRemove="True"`, so every chip shows a remove "×": set `CanRemove="False"` on a filter or choice the user cannot remove
   - `AssistChipStyle` — starts an action
   - `InputChipStyle` — holds something the user entered; usually with `CanRemove="True"`
   - `SuggestionChipStyle` — offers a suggested reply or value
@@ -33,7 +33,7 @@
     </ItemsRepeater.Layout>
     <ItemsRepeater.ItemTemplate>
         <DataTemplate>
-            <utu:Chip Content="{Binding Name}" Style="{StaticResource FilterChipStyle}" />
+            <utu:Chip Content="{Binding Name}" Style="{StaticResource FilterChipStyle}" CanRemove="False" />
         </DataTemplate>
     </ItemsRepeater.ItemTemplate>
 </ItemsRepeater>

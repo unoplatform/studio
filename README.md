@@ -39,7 +39,7 @@ The skills work best with the two MCP servers that come with the Uno tooling:
 
 Neither is bundled in the plugin. See [Documentation Grounding](plugins/uno-platform-studio/README.md#documentation-grounding) and [UI Testing Requirement](plugins/uno-platform-studio/README.md#ui-testing-requirement) for how to get them.
 
-The plugin version follows the Uno.Sdk line it was verified against: plugin `6.7.x` targets Uno.Sdk 6.7. Marketplace installs use the latest [release](https://github.com/unoplatform/studio/releases); `main` can hold unreleased changes for the next Uno.Sdk.
+The plugin version follows the Uno.Sdk line it was verified against: plugin `7.0.x` targets Uno.Sdk 7.0. Marketplace installs use the latest [release](https://github.com/unoplatform/studio/releases); `main` can hold unreleased changes for the next Uno.Sdk.
 
 ## Feedback
 

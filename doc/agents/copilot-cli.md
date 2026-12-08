@@ -4,7 +4,7 @@ uid: Uno.PlatformStudio.Plugin.CopilotCli
 
 # Use the plugin in GitHub Copilot CLI
 
-GitHub Copilot CLI gets the skills and the `uno-dev` agent. It does not load the Hot Reload hooks; the skills carry the same rule as text.
+GitHub Copilot CLI gets the skills and the `uno-dev` agent. Recent versions also run the [Hot Reload hooks](../hooks.md), which need a POSIX `sh` on the `PATH`; on Windows, Git for Windows provides one.
 
 ## Before you install
 
@@ -36,6 +36,12 @@ Use the uno-build-app skill to add a settings page with a dark mode switch.
 ```
 
 The [skills overview](../skills/overview.md) lists every skill.
+
+## Update
+
+```bash
+copilot plugin update uno-platform-studio
+```
 
 ## Uninstall
 

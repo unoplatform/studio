@@ -38,12 +38,12 @@ Codex plugins cannot bundle agents yet. [Install the agent file by hand](agents/
 
 ## The hooks do nothing on Windows
 
-The hooks are POSIX `sh` scripts. Install Git for Windows and make sure `sh` is on the `PATH` of the shell that starts Claude Code. See [Hot Reload hooks](hooks.md#requirements).
+The hooks are POSIX `sh` scripts. Install Git for Windows and make sure `sh` is on the `PATH` of the shell that starts your agent. See [Hot Reload hooks](hooks.md#requirements).
 
 ## The agent still rebuilds the app after every edit
 
-- In Claude Code, check that the [hooks](hooks.md) run and that the `uno-devserver` tool is on the `PATH`, so the agent is told whether each edit was applied.
-- In other agents the rule is text in the skills. Start the work with the `uno-dev` agent or the `uno-build-app` skill so the rule is loaded from the first edit.
+- In an agent that [runs the hooks](hooks.md#which-agents-run-them), check that they run and that the `uno-devserver` tool is on the `PATH`, so the agent is told whether each edit was applied.
+- In the other agents the rule is text in the skills. Start the work with the `uno-dev` agent or the `uno-build-app` skill so the rule is loaded from the first edit.
 
 ## A skill says something wrong or leaves something out
 

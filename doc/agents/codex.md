@@ -42,6 +42,17 @@ Use the uno-build-app skill to add a settings page with a dark mode switch.
 
 The [skills overview](../skills/overview.md) lists every skill.
 
+## Update
+
+Codex has no plugin update command. Refresh the marketplace, then install the plugin again:
+
+```bash
+codex plugin marketplace upgrade uno-platform
+codex plugin add uno-platform-studio@uno-platform
+```
+
+If you installed the agent, download `uno-dev.toml` again too.
+
 ## Uninstall
 
 ```bash

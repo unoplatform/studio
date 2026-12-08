@@ -4,7 +4,7 @@ uid: Uno.PlatformStudio.Plugin.CopilotVSCode
 
 # Use the plugin in GitHub Copilot in VS Code
 
-GitHub Copilot in VS Code installs the same plugin as GitHub Copilot CLI and gets its skills. It does not load the Hot Reload hooks; the skills carry the same rule as text.
+GitHub Copilot in VS Code installs the same plugin as GitHub Copilot CLI and gets its skills. Whether it runs the [Hot Reload hooks](../hooks.md) depends on its version and settings; the skills carry the same rule as text either way.
 
 ## Before you install
 

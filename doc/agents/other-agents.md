@@ -10,7 +10,7 @@ These agents get the skills only. There is no `uno-dev` agent and no hooks; the 
 
 ## Before you install
 
-Set up your environment and the Uno MCP servers for your agent: [Cursor](xref:Uno.GetStarted.AI.Cursor), [Google Antigravity](xref:Uno.GetStarted.AI.GoogleAntigravity), or [Uno MCP servers](../mcp-servers.md) for any other agent.
+Set up your environment as described for your agent, such as [Cursor](xref:Uno.GetStarted.AI.Cursor) or [Google Antigravity](xref:Uno.GetStarted.AI.GoogleAntigravity). Then [register the Uno MCP servers](../mcp-servers.md#register-the-servers): the Cursor page does not register them.
 
 ## Install all skills
 

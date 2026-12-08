@@ -41,7 +41,7 @@ Any other skill is invoked the same way, for example `/uno-platform-studio:uno-t
 
 ## Hooks
 
-Claude Code is the only agent that loads the plugin's two hooks. They need a POSIX `sh` on the `PATH`; on Windows, Git for Windows provides one. See [Hot Reload hooks](../hooks.md) for what they do and how to turn them off.
+Claude Code loads the plugin's two hooks. They need a POSIX `sh` on the `PATH`; on Windows, Git for Windows provides one. See [Hot Reload hooks](../hooks.md) for what they do and how to turn them off.
 
 ## Update
 

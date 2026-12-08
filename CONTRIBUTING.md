@@ -50,11 +50,11 @@ The hooks in `plugins/uno-platform-studio/hooks/` are POSIX `sh`, and they run o
 
 `doc/` holds the public documentation: `toc.yml` and one Markdown page per entry, in the layout the other Uno Platform repositories use. It is laid out to be imported by the [Uno Platform docs build](https://github.com/unoplatform/uno/blob/master/doc/import_external_docs.ps1), which clones each listed repository at a pinned commit and builds its pages with docfx. Once this repository is listed there, a change reaches the site when that pin moves.
 
-- Every page starts with a `uid:` under `Uno.PlatformStudio.Plugin.` and is listed in `toc.yml`.
-- Link to another page of `doc/` by its relative `.md` path, to a page of the docs site with `xref:<uid>`, and to anything else in this repository with its full `https://github.com/unoplatform/studio/...` URL. A relative link out of `doc/` breaks on the site.
-- Each skill has a page in `doc/skills/` that names every topic of its `references/` folder. Write for the person using the agent: what the skill covers and when it loads, not the rules it gives the agent.
+- Every page opens with frontmatter that holds a `uid:` under `Uno.PlatformStudio.Plugin.`, and is listed in `toc.yml`. Another prefix can collide with a page of the site.
+- Link to another page of `doc/` by its relative `.md` path, to a page of the docs site with `xref:<uid>`, and to anything else in this repository with its full `https://github.com/unoplatform/studio/...` URL. A relative link out of `doc/` breaks on the site, and a link from the plugin into `doc/` is dead in every installed copy.
+- Each skill has a page in `doc/skills/` with one table row per file of its `references/` folder, and no row for a topic that is gone. A row counts as a topic when its first cell is a name in backticks, so keep that form for topics only. Write for the person using the agent: what the skill covers and when it loads, not the rules it gives the agent.
 
-`Test-Plugin.ps1` checks that every page is in the toc under a uid of its own, that relative links resolve, and that each skill page names its topics.
+`Test-Plugin.ps1` checks all three.
 
 ## Checks
 
@@ -62,7 +62,7 @@ CI runs these on every pull request to `main` and `release/stable/**`. Run them 
 
 | Command | What it checks | Needs |
 |---|---|---|
-| `pwsh .github/scripts/Test-Plugin.ps1` | The mirror matches the plugin; hubs route to every reference; relative links resolve; the two agent files agree; versions and `source.ref` agree; `doc/` has a page per skill that names every topic, and every page is in `toc.yml`. | — |
+| `pwsh .github/scripts/Test-Plugin.ps1` | The mirror matches the plugin; hubs route to every reference; relative links resolve; the two agent files agree; versions and `source.ref` agree; `doc/` has a page per skill whose topic rows match its `references/` folder, and every page is in `toc.yml` under its own uid. | — |
 | `pwsh .github/scripts/Test-Hooks.ps1` | Both hooks against canned hook input, a stand-in DevServer CLI, and Uno and non-Uno folders. | `sh`, `chmod`, `sed`; on Windows run it from Git Bash. |
 | `pwsh .github/scripts/Test-AgentInstall.ps1` | The plugin and each marketplace install in Copilot CLI and Codex, with every skill listed. | `npm install -g @github/copilot @openai/codex` |
 | `claude plugin validate . --strict` and `claude plugin validate plugins/uno-platform-studio --strict` | The marketplaces, manifests and skill frontmatter, as Claude Code parses them. | Claude Code |

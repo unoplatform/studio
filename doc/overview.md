@@ -25,9 +25,9 @@ The plugin is open source, published from the [`unoplatform/studio`](https://git
 | Installs as a plugin | Yes | Yes | Yes | Yes | No, copy the skill folders |
 | Skills | Yes | Yes | Yes | Yes | Yes |
 | `uno-dev` agent | Yes | Yes | If the agent picker lists it | Yes, installed by hand | No, use the `uno-build-app` skill |
-| Hot Reload hooks | Yes | No | No | No | No |
+| Hot Reload hooks | Yes | Yes, in recent versions | Depends on the version | No | No |
 
-Where the hooks do not load, the skills carry the same Hot Reload rule as text, so the agent still follows it.
+Where the hooks do not run, the skills carry the same Hot Reload rule as text, so the agent still follows it. See [which agents run them](hooks.md#which-agents-run-them).
 
 ## Requirements
 

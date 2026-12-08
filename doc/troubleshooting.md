@@ -42,7 +42,7 @@ The hooks are POSIX `sh` scripts. Install Git for Windows and make sure `sh` is 
 
 ## The agent still rebuilds the app after every edit
 
-- In an agent that [runs the hooks](hooks.md#which-agents-run-them), check that they run and that the `uno-devserver` tool is on the `PATH`, so the agent is told whether each edit was applied.
+- In an agent where [the hooks take effect](hooks.md#which-agents-run-them), check that they run and that the `uno-devserver` tool is on the `PATH`, so the agent is told whether each edit was applied.
 - In the other agents the rule is text in the skills. Start the work with the `uno-dev` agent or the `uno-build-app` skill so the rule is loaded from the first edit.
 
 ## A skill says something wrong or leaves something out

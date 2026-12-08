@@ -4,7 +4,7 @@ uid: Uno.PlatformStudio.Plugin.CopilotCli
 
 # Use the plugin in GitHub Copilot CLI
 
-GitHub Copilot CLI gets the skills and the `uno-dev` agent. Recent versions also run the [Hot Reload hooks](../hooks.md), which need a POSIX `sh` on the `PATH`; on Windows, Git for Windows provides one.
+GitHub Copilot CLI gets the skills and the `uno-dev` agent. Recent versions also run the [Hot Reload hooks](../hooks.md), which need a POSIX `sh` on the `PATH` (on Windows, Git for Windows provides one), but the agent does not receive what they print; the skills carry the same rule as text.
 
 ## Before you install
 

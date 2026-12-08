@@ -4,7 +4,7 @@ uid: Uno.PlatformStudio.Plugin.Codex
 
 # Use the plugin in OpenAI Codex CLI
 
-OpenAI Codex CLI gets the skills from the plugin. The `uno-dev` agent is installed by hand, because Codex plugins cannot bundle agents yet ([openai/codex#18988](https://github.com/openai/codex/issues/18988)). Codex does not load the Hot Reload hooks; the skills carry the same rule as text.
+OpenAI Codex CLI gets the skills from the plugin. The `uno-dev` agent is installed by hand, because Codex plugins cannot bundle agents yet ([openai/codex#18988](https://github.com/openai/codex/issues/18988)). Of the [Hot Reload hooks](../hooks.md), only the session start note takes effect in Codex, and only once you trust the plugin's hooks; the skills carry the same rule as text.
 
 ## Before you install
 

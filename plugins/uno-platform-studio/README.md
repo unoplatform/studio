@@ -109,7 +109,7 @@ The workflow uses the Uno documentation MCP when it is available, and the Uno Ap
 
 ## Hooks
 
-Claude Code loads two hooks from `hooks/hooks.json`. Recent GitHub Copilot CLI versions run them too: both ran in a session of 1.0.88, which CI does not cover, as it pins an older version. Codex does not load them. Where the hooks do not run, the skills carry the same rule as text.
+Claude Code loads two hooks from `hooks/hooks.json`. Elsewhere they do little yet. GitHub Copilot CLI (1.0.123) runs both scripts but drops their output, as it reads a top-level `additionalContext`, not `hookSpecificOutput`. Codex (0.158.0) runs them once trusted and passes on the `SessionStart` note. In both, the `PostToolUse` script exits silently, because the hook input has no `file_path`. CI covers none of this. Where the hooks do not run or have no effect, the skills carry the same rule as text.
 
 - **`SessionStart`** (on startup, resume, `/clear` and after a compaction): in an Uno app project, it tells the agent that a running app is edited through Hot Reload, not rebuilt, and to look for a running app before the first build. In any other folder it prints nothing.
 - **`PostToolUse`** (after an `Edit`, `Write` or `MultiEdit` of a `.xaml` or `.cs` file): it asks the DevServer whether the running app applied the edit (`uno-devserver app hot-reload-status --no-start`) and tells the agent the result: assert on the change, fix the compile errors it reports, or restart only after a rude edit or a DevServer internal error. With no app connected yet, it prints nothing. Without the `uno-devserver` tool, or without a `.sln` or `.slnx` above the edited file, it only reminds the agent that Hot Reload applies the edit.

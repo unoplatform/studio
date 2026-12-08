@@ -13,11 +13,12 @@ The plugin ships two hooks that keep the agent on Hot Reload.
 | Agent | Hooks |
 |---|---|
 | Claude Code | Yes. The hooks are written for Claude Code, and this page describes them there. |
-| GitHub Copilot CLI | Yes, in recent versions: both hooks ran in a session of version 1.0.88. |
-| GitHub Copilot in VS Code | It can run the hooks of an enabled plugin, depending on its version and settings. |
-| OpenAI Codex CLI, agents without plugin support | No. |
+| GitHub Copilot CLI | No effect. Recent versions run both scripts, but the agent does not receive what they print: it was dropped in a session of version 1.0.123. |
+| GitHub Copilot in VS Code | Not confirmed. It can run the hooks of an enabled plugin, depending on its version and settings; whether the agent receives what they print has not been checked. |
+| OpenAI Codex CLI | In part. Codex runs a plugin's hooks only once you trust them. The agent then receives the `SessionStart` note; the `PostToolUse` hook has no effect. Checked in version 0.158.0. |
+| Agents without plugin support | No. |
 
-Where the hooks do not run, the skills carry the same rule as text. In an agent other than Claude Code, what a hook's output tells the agent can differ from what is described below.
+Where the hooks do not run or have no effect, the skills carry the same rule as text. The rest of this page describes the hooks in Claude Code.
 
 ## What the hooks do
 
@@ -40,7 +41,7 @@ The `PostToolUse` hook asks the [Dev Server](xref:Uno.DevServer) for the Hot Rel
 
 ## Requirements
 
-- **A POSIX `sh` on the `PATH`**, in every agent that runs the hooks. Both are `sh` scripts that use `sed`, `grep` and `find`. On Windows, Git for Windows provides them.
+- **A POSIX `sh` on the `PATH`**, in every agent that runs the hooks, GitHub Copilot CLI included. Both are `sh` scripts that use `sed`, `grep` and `find`. On Windows, Git for Windows provides them.
 - **The `uno-devserver` tool**, for the status of each edit. Without it the `PostToolUse` hook only reminds the agent. See [Driving the app from a shell](xref:Uno.Features.DevServerAppCommands).
 
 To use a `uno-devserver` that is not on the `PATH`, set the `UNO_DEVSERVER_CLI` environment variable to its path.

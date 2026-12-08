@@ -1,0 +1,51 @@
+- name: Overview
+  href: overview.md
+- name: Install and use
+  items:
+    - name: Claude Code
+      href: agents/claude-code.md
+    - name: GitHub Copilot CLI
+      href: agents/copilot-cli.md
+    - name: GitHub Copilot in VS Code
+      href: agents/copilot-vscode.md
+    - name: OpenAI Codex CLI
+      href: agents/codex.md
+    - name: Cursor and other agents
+      href: agents/other-agents.md
+- name: The uno-dev agent
+  href: uno-dev-agent.md
+- name: Skills
+  href: skills/overview.md
+  items:
+    - name: Overview
+      href: skills/overview.md
+    - name: uno-build-app
+      href: skills/uno-build-app.md
+    - name: uno-platform
+      href: skills/uno-platform.md
+    - name: uno-mvux
+      href: skills/uno-mvux.md
+    - name: uno-navigation
+      href: skills/uno-navigation.md
+    - name: uno-toolkit
+      href: skills/uno-toolkit.md
+    - name: uno-themes
+      href: skills/uno-themes.md
+    - name: uno-authentication
+      href: skills/uno-authentication.md
+    - name: uno-kiota
+      href: skills/uno-kiota.md
+    - name: uno-charts
+      href: skills/uno-charts.md
+    - name: uno-maps
+      href: skills/uno-maps.md
+    - name: uno-testing
+      href: skills/uno-testing.md
+- name: Hot Reload hooks
+  href: hooks.md
+- name: Uno MCP servers
+  href: mcp-servers.md
+- name: Versions and updates
+  href: versions.md
+- name: Troubleshooting
+  href: troubleshooting.md

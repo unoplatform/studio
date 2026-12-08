@@ -54,6 +54,26 @@ try {
         }
     }
 
+    # --- doc/ is published on the docs site (CONTRIBUTING.md, Docs). Every toc.yml href names a page, every page is in
+    # the toc under a uid of its own, and each skill has a page that names every topic of its references/ folder.
+    $hrefs = @([regex]::Matches((Get-Content doc/toc.yml -Raw), 'href: (\S+\.md)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+    foreach ($href in $hrefs) { if (-not (Test-Path "doc/$href")) { $errors.Add("doc/toc.yml: href '$href' names no file") } }
+    $uids = @{}
+    foreach ($page in Get-ChildItem doc -Recurse -File -Filter *.md) {
+        $rel = [IO.Path]::GetRelativePath("$root/doc", $page.FullName) -replace '\\', '/'
+        if ($rel -cnotin $hrefs) { $errors.Add("doc/$rel is not in doc/toc.yml") }
+        $uid = [regex]::Match((Get-Content $page.FullName -Raw), '(?m)^uid: (\S+)').Groups[1].Value
+        if (-not $uid -or $uids[$uid]) { $errors.Add("doc/${rel}: needs a 'uid:' that no other page has") } else { $uids[$uid] = $true }
+    }
+    foreach ($dir in Get-ChildItem "$plugin/skills" -Directory) {
+        $page = "doc/skills/$($dir.Name).md"
+        if (-not (Test-Path $page)) { $errors.Add("${page}: missing. Every skill has a page in doc/skills/, listed in doc/toc.yml and doc/skills/overview.md"); continue }
+        $text = Get-Content $page -Raw
+        foreach ($ref in Get-ChildItem "$($dir.FullName)/references" -Filter *.md -ErrorAction SilentlyContinue) {
+            if (-not $text.Contains("``$($ref.BaseName)``")) { $errors.Add("${page}: does not name the topic '$($ref.BaseName)' ($plugin/skills/$($dir.Name)/references/$($ref.Name))") }
+        }
+    }
+
     # --- Links between skills and to references/ (frontmatter is checked by `agentskills validate`).
     # Each skill is a hub: SKILL.md must route to every file in its references/, and a
     # `references/<topic>.md` mention resolves in the hub named earlier on the same line
@@ -77,9 +97,9 @@ try {
         }
     }
 
-    # --- Workflow templates and relative Markdown links (including assets/ and ../ links).
+    # --- Workflow templates and relative Markdown links (including assets/ and ../ links), in the plugin and in doc/.
     $pluginFiles = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
-    Get-ChildItem $plugin -Recurse -File | ForEach-Object { $pluginFiles.Add($_.FullName) | Out-Null }
+    Get-ChildItem $plugin, doc -Recurse -File | ForEach-Object { $pluginFiles.Add($_.FullName) | Out-Null }
     # A `](#anchor)` link must name a heading of its own file, by GitHub's slug: lowercase, punctuation dropped, spaces
     # to hyphens, and -1, -2, ... on repeats. So a table of contents can't drift from the headings it lists.
     function Get-HeadingSlugs([string[]]$lines) {
@@ -92,19 +112,19 @@ try {
         }
         $slugs
     }
-    foreach ($file in Get-ChildItem $plugin -Recurse -File -Filter *.md) {
+    foreach ($file in Get-ChildItem $plugin, doc -Recurse -File -Filter *.md) {
         $prose = @(Get-ProseLines $file.FullName)
         $slugs = Get-HeadingSlugs $prose
         foreach ($line in $prose) {
             foreach ($m in [regex]::Matches($line, '\[[^\]]*\]\(([^\s)]+)\)')) {
                 $target, $anchor = $m.Groups[1].Value -split '#', 2
-                if (-not $target -and $anchor -and -not $slugs.Contains($anchor)) {
+                if (-not $target -and $anchor -and $anchor -notlike 'tab/*' -and -not $slugs.Contains($anchor)) {
                     $errors.Add("$($file.FullName): link '#$anchor' names no heading in the file")
                 }
                 if (-not $target -or $target -match '^[a-zA-Z][a-zA-Z0-9+.-]*:') { continue }
                 $resolved = [IO.Path]::GetFullPath((Join-Path $file.DirectoryName $target))
                 if (-not $pluginFiles.Contains($resolved)) {
-                    $errors.Add("$($file.FullName): relative link '$target' does not resolve to a plugin file with matching case")
+                    $errors.Add("$($file.FullName): relative link '$target' does not resolve to a file with matching case")
                 }
             }
         }

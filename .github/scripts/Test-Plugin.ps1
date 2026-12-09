@@ -54,6 +54,31 @@ try {
         }
     }
 
+    # --- doc/ is laid out for the docs site (CONTRIBUTING.md, Docs). Every toc.yml href names a page; every page is in
+    # the toc and opens with frontmatter giving it a uid of its own under Uno.PlatformStudio.Plugin. (any other prefix
+    # can collide with a page of the site); each skill has a page whose topic rows, the table rows that open with a
+    # name in backticks, are exactly the files of its references/ folder, so a renamed or removed topic leaves no row.
+    if (-not (Test-Path doc/toc.yml)) { $errors.Add('doc/toc.yml is missing: doc/ holds the public documentation') }
+    else {
+        $hrefs = @([regex]::Matches((Get-Content doc/toc.yml -Raw), 'href: (\S+\.md)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)
+        foreach ($href in $hrefs) { if (-not (Test-Path "doc/$href")) { $errors.Add("doc/toc.yml: href '$href' names no file") } }
+        $uids = @{}
+        foreach ($page in Get-ChildItem doc -Recurse -File -Filter *.md) {
+            $rel = [IO.Path]::GetRelativePath("$root/doc", $page.FullName) -replace '\\', '/'
+            if ($rel -cnotin $hrefs) { $errors.Add("doc/$rel is not in doc/toc.yml") }
+            $uid = [regex]::Match((Get-Content $page.FullName -Raw), '\A---\r?\nuid: (Uno\.PlatformStudio\.Plugin\.\S+)\r?\n---').Groups[1].Value
+            if (-not $uid -or $uids[$uid]) { $errors.Add("doc/${rel}: must open with frontmatter holding a 'uid: Uno.PlatformStudio.Plugin.<Name>' that no other page has") } else { $uids[$uid] = $true }
+        }
+        foreach ($dir in Get-ChildItem "$plugin/skills" -Directory) {
+            $page = "doc/skills/$($dir.Name).md"
+            if (-not (Test-Path $page)) { $errors.Add("${page}: missing. Every skill has a page in doc/skills/, listed in doc/toc.yml and doc/skills/overview.md"); continue }
+            $rows = @([regex]::Matches((Get-Content $page -Raw), '(?m)^\| `([^`]+)` \|') | ForEach-Object { $_.Groups[1].Value })
+            $topics = @(Get-ChildItem "$($dir.FullName)/references" -Filter *.md -ErrorAction SilentlyContinue | ForEach-Object BaseName)
+            foreach ($topic in $topics | Where-Object { $_ -cnotin $rows }) { $errors.Add("${page}: no table row for the topic '$topic' ($plugin/skills/$($dir.Name)/references/$topic.md)") }
+            foreach ($row in $rows | Where-Object { $_ -cnotin $topics }) { $errors.Add("${page}: the table row '$row' names no file in $plugin/skills/$($dir.Name)/references/") }
+        }
+    }
+
     # --- Links between skills and to references/ (frontmatter is checked by `agentskills validate`).
     # Each skill is a hub: SKILL.md must route to every file in its references/, and a
     # `references/<topic>.md` mention resolves in the hub named earlier on the same line
@@ -77,11 +102,12 @@ try {
         }
     }
 
-    # --- Workflow templates and relative Markdown links (including assets/ and ../ links).
-    $pluginFiles = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
-    Get-ChildItem $plugin -Recurse -File | ForEach-Object { $pluginFiles.Add($_.FullName) | Out-Null }
-    # A `](#anchor)` link must name a heading of its own file, by GitHub's slug: lowercase, punctuation dropped, spaces
-    # to hyphens, and -1, -2, ... on repeats. So a table of contents can't drift from the headings it lists.
+    # --- Workflow templates and relative Markdown links (including assets/ and ../ links), in the plugin and in doc/.
+    # Each tree is checked against its own files: an install ships only the plugin folder and the docs site only
+    # doc/, so a link from one into the other is dead where it is read.
+    # A `](#anchor)` link must name a heading of its own file, and a `](page.md#anchor)` link a heading of that page, by
+    # GitHub's slug: lowercase, punctuation dropped, spaces to hyphens, and -1, -2, ... on repeats. So a table of
+    # contents, or a link from another page, can't drift from the headings it names.
     function Get-HeadingSlugs([string[]]$lines) {
         $slugs = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
         foreach ($line in $lines) {
@@ -92,19 +118,26 @@ try {
         }
         $slugs
     }
-    foreach ($file in Get-ChildItem $plugin -Recurse -File -Filter *.md) {
-        $prose = @(Get-ProseLines $file.FullName)
-        $slugs = Get-HeadingSlugs $prose
-        foreach ($line in $prose) {
-            foreach ($m in [regex]::Matches($line, '\[[^\]]*\]\(([^\s)]+)\)')) {
-                $target, $anchor = $m.Groups[1].Value -split '#', 2
-                if (-not $target -and $anchor -and -not $slugs.Contains($anchor)) {
-                    $errors.Add("$($file.FullName): link '#$anchor' names no heading in the file")
-                }
-                if (-not $target -or $target -match '^[a-zA-Z][a-zA-Z0-9+.-]*:') { continue }
-                $resolved = [IO.Path]::GetFullPath((Join-Path $file.DirectoryName $target))
-                if (-not $pluginFiles.Contains($resolved)) {
-                    $errors.Add("$($file.FullName): relative link '$target' does not resolve to a plugin file with matching case")
+    foreach ($tree in @($plugin, 'doc') | Where-Object { Test-Path $_ }) {
+        $treeFiles = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        Get-ChildItem $tree -Recurse -File | ForEach-Object { $treeFiles.Add($_.FullName) | Out-Null }
+        foreach ($file in Get-ChildItem $tree -Recurse -File -Filter *.md) {
+            $prose = @(Get-ProseLines $file.FullName)
+            $slugs = Get-HeadingSlugs $prose
+            foreach ($line in $prose) {
+                foreach ($m in [regex]::Matches($line, '\[[^\]]*\]\(([^\s)]+)\)')) {
+                    $target, $anchor = $m.Groups[1].Value -split '#', 2
+                    if (-not $target -and $anchor -and $anchor -notlike 'tab/*' -and -not $slugs.Contains($anchor)) {
+                        $errors.Add("$($file.FullName): link '#$anchor' names no heading in the file")
+                    }
+                    if (-not $target -or $target -match '^[a-zA-Z][a-zA-Z0-9+.-]*:') { continue }
+                    $resolved = [IO.Path]::GetFullPath((Join-Path $file.DirectoryName $target))
+                    if (-not $treeFiles.Contains($resolved)) {
+                        $errors.Add("$($file.FullName): relative link '$target' does not resolve to a file of $tree/ with matching case")
+                    }
+                    elseif ($anchor -and $resolved -like '*.md' -and -not (Get-HeadingSlugs @(Get-ProseLines $resolved)).Contains($anchor)) {
+                        $errors.Add("$($file.FullName): link '$target#$anchor' names no heading in $target")
+                    }
                 }
             }
         }

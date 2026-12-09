@@ -10,7 +10,7 @@ It installs in **Claude Code**, **GitHub Copilot CLI**, **GitHub Copilot in VS C
 - **Eleven skills.** `uno-build-app` is the workflow the agent follows; `uno-platform` routes any Uno request; `uno-mvux`, `uno-navigation`, `uno-toolkit`, `uno-themes`, `uno-authentication`, `uno-kiota`, `uno-charts`, `uno-maps` and `uno-testing` hold one short reference per topic. Any agent can use the skills without the `uno-dev` agent.
 - **Claude Code hooks.** While an app is running, they keep the agent on Hot Reload instead of rebuilding and restarting it after each edit.
 
-The [plugin README](plugins/uno-platform-studio/README.md) describes each skill and hook in detail.
+The [documentation](doc/overview.md) covers installing and using the plugin in each agent, the `uno-dev` agent, every skill and its topics, the hooks and troubleshooting. The [plugin README](plugins/uno-platform-studio/README.md) is the short reference that ships with the plugin.
 
 ## Install
 
@@ -39,7 +39,7 @@ The skills work best with the two MCP servers that come with the Uno tooling:
 
 Neither is bundled in the plugin. See [Documentation Grounding](plugins/uno-platform-studio/README.md#documentation-grounding) and [UI Testing Requirement](plugins/uno-platform-studio/README.md#ui-testing-requirement) for how to get them.
 
-The plugin version follows the Uno.Sdk line it was verified against: plugin `6.7.x` targets Uno.Sdk 6.7. Marketplace installs use the latest [release](https://github.com/unoplatform/studio/releases); `main` can hold unreleased changes for the next Uno.Sdk.
+The plugin version follows the Uno.Sdk line it was verified against: plugin `7.0.x` targets Uno.Sdk 7.0. Marketplace installs use the latest [release](https://github.com/unoplatform/studio/releases); `main` can hold unreleased changes for the next Uno.Sdk.
 
 ## Feedback
 

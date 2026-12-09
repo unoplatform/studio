@@ -9,6 +9,7 @@ This repository ships the [`uno-platform-studio` agent plugin](plugins/uno-platf
 | `plugins/uno-platform-studio/` | The plugin and the source of truth for everything below: `agents/`, `codex/`, `hooks/`, `skills/` and the two plugin manifests. |
 | `skills/` | A mirror of `plugins/uno-platform-studio/skills/` for agents without plugin support. Never edit it directly. |
 | `.claude-plugin/`, `.github/plugin/`, `.agents/plugins/` | The marketplaces for Claude Code, GitHub Copilot and Codex. Each pins the plugin to a release tag. |
+| `doc/` | The public documentation, laid out for the Uno Platform docs site (see [Docs](#docs)). |
 | `specs/` | Design specs for larger behavior changes, such as [`hot-reload-over-rebuild.md`](specs/hot-reload-over-rebuild.md). |
 | `.github/scripts/` | The repo checks CI runs (see [Checks](#checks)) and `Set-PluginVersion.ps1`, which the release workflow uses. |
 
@@ -20,7 +21,7 @@ Agents decide whether to load a skill from its `name` and `description` alone, a
 
 ### Adding a topic
 
-Add a `references/<topic>.md` under the matching hub and a row in its topic map rather than a new skill; every new skill costs listing budget in every host. `Test-Plugin.ps1` fails when a hub's `SKILL.md` does not route to every file in its `references/` folder, and warns when a reference grows past 6,000 characters: split it by task.
+Add a `references/<topic>.md` under the matching hub and a row in its topic map rather than a new skill; every new skill costs listing budget in every host. Add the topic to the skill's page in `doc/skills/` too. `Test-Plugin.ps1` fails when a hub's `SKILL.md` does not route to every file in its `references/` folder, and warns when a reference grows past 6,000 characters: split it by task.
 
 ### Writing a skill description
 
@@ -45,13 +46,23 @@ The agent exists twice: `plugins/uno-platform-studio/agents/uno-dev.agent.md` fo
 
 The hooks in `plugins/uno-platform-studio/hooks/` are POSIX `sh`, and they run on the user's own `sed` and `grep`: GNU on Linux and on Windows through Git for Windows, BSD on macOS. BSD `sed` rejects GNU-only constructs such as `\|` alternation without reporting an error, which empties the hook's output, so CI runs `Test-Hooks.ps1` on both Linux and macOS. Keep `hooks/hooks.json`'s `description` in step with what the scripts do.
 
+## Docs
+
+`doc/` holds the public documentation: `toc.yml` and one Markdown page per entry, in the layout the other Uno Platform repositories use. It is laid out to be imported by the [Uno Platform docs build](https://github.com/unoplatform/uno/blob/master/doc/import_external_docs.ps1), which clones each listed repository at a pinned commit and builds its pages with docfx. Once this repository is listed there, a change reaches the site when that pin moves.
+
+- Every page opens with frontmatter that holds a `uid:` under `Uno.PlatformStudio.Plugin.`, and is listed in `toc.yml`. Another prefix can collide with a page of the site.
+- Link to another page of `doc/` by its relative `.md` path, to a page of the docs site with `xref:<uid>`, and to anything else in this repository with its full `https://github.com/unoplatform/studio/...` URL. A relative link out of `doc/` breaks on the site, and a link from the plugin into `doc/` is dead in every installed copy.
+- Each skill has a page in `doc/skills/` with one table row per file of its `references/` folder, and no row for a topic that is gone. A row counts as a topic when its first cell is a name in backticks, so keep that form for topics only. Write for the person using the agent: what the skill covers and when it loads, not the rules it gives the agent.
+
+`Test-Plugin.ps1` checks all three.
+
 ## Checks
 
 CI runs these on every pull request to `main` and `release/stable/**`. Run them locally with PowerShell 7 before you push:
 
 | Command | What it checks | Needs |
 |---|---|---|
-| `pwsh .github/scripts/Test-Plugin.ps1` | The mirror matches the plugin; hubs route to every reference; relative links resolve; the two agent files agree; versions and `source.ref` agree. | — |
+| `pwsh .github/scripts/Test-Plugin.ps1` | The mirror matches the plugin; hubs route to every reference; relative links resolve; the two agent files agree; versions and `source.ref` agree; `doc/` has a page per skill whose topic rows match its `references/` folder, and every page is in `toc.yml` under its own uid. | — |
 | `pwsh .github/scripts/Test-Hooks.ps1` | Both hooks against canned hook input, a stand-in DevServer CLI, and Uno and non-Uno folders. | `sh`, `chmod`, `sed`; on Windows run it from Git Bash. |
 | `pwsh .github/scripts/Test-AgentInstall.ps1` | The plugin and each marketplace install in Copilot CLI and Codex, with every skill listed. | `npm install -g @github/copilot @openai/codex` |
 | `claude plugin validate . --strict` and `claude plugin validate plugins/uno-platform-studio --strict` | The marketplaces, manifests and skill frontmatter, as Claude Code parses them. | Claude Code |

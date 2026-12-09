@@ -105,8 +105,9 @@ try {
     # --- Workflow templates and relative Markdown links (including assets/ and ../ links), in the plugin and in doc/.
     # Each tree is checked against its own files: an install ships only the plugin folder and the docs site only
     # doc/, so a link from one into the other is dead where it is read.
-    # A `](#anchor)` link must name a heading of its own file, by GitHub's slug: lowercase, punctuation dropped, spaces
-    # to hyphens, and -1, -2, ... on repeats. So a table of contents can't drift from the headings it lists.
+    # A `](#anchor)` link must name a heading of its own file, and a `](page.md#anchor)` link a heading of that page, by
+    # GitHub's slug: lowercase, punctuation dropped, spaces to hyphens, and -1, -2, ... on repeats. So a table of
+    # contents, or a link from another page, can't drift from the headings it names.
     function Get-HeadingSlugs([string[]]$lines) {
         $slugs = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
         foreach ($line in $lines) {
@@ -133,6 +134,9 @@ try {
                     $resolved = [IO.Path]::GetFullPath((Join-Path $file.DirectoryName $target))
                     if (-not $treeFiles.Contains($resolved)) {
                         $errors.Add("$($file.FullName): relative link '$target' does not resolve to a file of $tree/ with matching case")
+                    }
+                    elseif ($anchor -and $resolved -like '*.md' -and -not (Get-HeadingSlugs @(Get-ProseLines $resolved)).Contains($anchor)) {
+                        $errors.Add("$($file.FullName): link '$target#$anchor' names no heading in $target")
                     }
                 }
             }

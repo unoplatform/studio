@@ -6,7 +6,6 @@ Legend: ✅ Implemented · 🚧 In Progress · ⬜ Not Implemented
 
 | # | Feature | Status | Horizon | Spec | Brief |
 |---|---|---|---|---|---|
-| 001 | Uno Linter: deterministic XAML and C# checks for agent-written code | 🚧 In Progress | Now | [spec](001-uno-linter/spec.md) | [brief](001-uno-linter/spec-brief.md) |
 
 ## Specification Process
 

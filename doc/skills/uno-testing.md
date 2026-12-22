@@ -12,7 +12,7 @@ This is what lets an agent confirm a change in the real app instead of assuming 
 
 Whenever you say *check that*, *verify*, *test the UI*, *does it render*, *click through*, *make sure the button works*, *take a screenshot* or *why is X not visible*, or ask for end-to-end or visual regression testing.
 
-The agent also loads it after any UI change it made, when the App MCP tools are available.
+The agent also loads it after any UI change it made, when the App MCP tools are available, and when you ask for tests that live in the app and run inside it (Hot Testing).
 
 ## Topics
 
@@ -24,6 +24,7 @@ The agent also loads it after any UI change it made, when the App MCP tools are 
 | `VISUAL-TREE-GUIDE` | Reading the visual-tree snapshot, strategies for finding an element, recycled list items |
 | `availability` | App MCP health problems, missing app tools, the license tiers and what to use instead of a tool your license does not include |
 | `without-app-mcp` | Release builds, CI, or no App MCP: finding, acting and asserting through Windows UI Automation and Android `uiautomator` |
+| `hot-testing` | Tests written inside the app: turning on the `HotTesting` feature and the Uno.Sdk version it needs, the tests folder, control tests and app tests |
 | `page-check` | A pass over every screen of a desktop app, per language and window width: text cut off, overlaps, unnamed controls, resource keys on screen, with a screenshot and the strings of each screen |
 
 ## Requirements

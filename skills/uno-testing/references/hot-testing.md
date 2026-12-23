@@ -2,7 +2,7 @@
 
 Hot Testing tests are MSTest tests that live in the app's own project and run inside the running app, on its UI thread, so they need no separate test project and no App MCP. Use them for tests that stay with the app; to check a change once, use the `uno_app_*` workflow in `SKILL.md`.
 
-**Contents:** [Turn the feature on](#turn-the-feature-on) · [Where tests go](#where-tests-go) · [Control or app test](#control-or-app-test) · [A control test](#a-control-test) · [An app test](#an-app-test)
+**Contents:** [Turn the feature on](#turn-the-feature-on) · [Where tests go](#where-tests-go) · [Control or app test](#control-or-app-test) · [A control test](#a-control-test)
 
 ## Turn the feature on
 
@@ -33,6 +33,8 @@ WinAppSDK targets never get Hot Testing: run the tests on desktop, WebAssembly, 
 - Keep plain `[TestClass]` / `[TestMethod]` for logic with no UI, such as a converter.
 - `HotTestingContext.Current` gives the test its context: `.Canvas` for control tests, `.App` for app tests. Use the class's `public TestContext TestContext { get; set; }` property for `TestContext.CancellationToken`.
 
+Write an app test from `references/hot-testing-app.md`.
+
 Add `using Uno.HotTesting;` and `using Microsoft.VisualStudio.TestTools.UnitTesting;` to each test file, and `using Microsoft.UI.Xaml.Automation.Peers;` for automation peers.
 
 ## A control test
@@ -62,48 +64,3 @@ public sealed class Given_PriceTag
 - `CanvasShowOptions` is optional: without it, the element takes its content's size and the app's theme.
 - One element is shown at a time: dispose it (`await using`) before showing the next. Whatever the test leaves shown is removed when it ends.
 - Wait for a state with `Assert.IsTrueAsync(() => ..., ct)`, which retries until the condition holds or times out. Never use `Task.Delay`.
-
-## An app test
-
-```csharp
-[AppTestClass]
-public sealed class Given_App
-{
-    public TestContext TestContext { get; set; } = null!;
-
-    [TestMethod]
-    public async Task When_started_shows_the_home_page()
-    {
-        await using var app = await HotTestingContext.Current.App.RunAsync(
-            new AppRunOptions(), TestContext.CancellationToken);
-
-        await Assert.IsTrueAsync(
-            () => FindNamed<TextBlock>(app.RootElement, "WelcomeText") is { Text.Length: > 0 },
-            TestContext.CancellationToken);
-    }
-
-    private static T? FindNamed<T>(DependencyObject root, string name) where T : FrameworkElement
-    {
-        if (root is T element && element.Name == name)
-        {
-            return element;
-        }
-
-        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-        {
-            if (FindNamed<T>(VisualTreeHelper.GetChild(root, i), name) is { } found)
-            {
-                return found;
-            }
-        }
-
-        return null;
-    }
-}
-```
-
-- `RunAsync` returns once the app's first navigation has finished. Dispose the result (`await using`) before the next run.
-- Find elements from `app.RootElement` by `x:Name`, and use `app.Window`, `app.Instance` and `app.Services` rather than `Application.Current`, which can be the host's.
-- Act as a user does, through automation peers: `new ButtonAutomationPeer(button).Invoke()`.
-- Clear the app's static state (a cache, a counter, a singleton) in `AppRunOptions.Cleanup`, which runs once the app exits, or the next test's app starts with it.
-- A host that doesn't run apps, such as plain `dotnet test`, reports app tests as skipped, not failed.

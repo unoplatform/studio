@@ -23,7 +23,7 @@ Uno Platform development skills. Installs in **Claude Code**, **GitHub Copilot C
 | `uno-kiota` | Uno.Extensions.Http.Kiota: generating a typed client from an OpenAPI document, registering it with `AddKiotaClient`, the endpoint Url per environment, calls, errors and retries, the JSON-only serializer limit, headless service tests, mock data written from the spec, and OData services (a client from `$metadata`, calling and writing, a page per vendor such as Dataverse). | 10 |
 | `uno-charts` | Charts with third-party packages that run on Uno: LiveCharts2 and ScottPlot, which Uno.Sdk versions they build on, install, series bound to MVUX feeds, date axes and bar labels, sizing in cards, and a chart palette with theme colors in light and dark. | 6 |
 | `uno-maps` | Interactive maps with Mapsui, the map package that runs on Uno: which Uno.Sdk versions it builds on, install, pins bound to MVUX feeds, taps, routes and areas, OpenStreetMap tile rules and keyed providers, and pin colors from the theme. | 4 |
-| `uno-testing` | UI testing of a running app through the Uno App MCP: visual tree, interaction, screenshots, assertions, App MCP availability, Release builds verified without it, Hot Testing tests written inside the app, and a page check of every screen per language and width. | 8 |
+| `uno-testing` | UI testing of a running app through the Uno App MCP: visual tree, interaction, screenshots, assertions, App MCP availability, Release builds verified without it, Hot Testing tests written inside the app, and a page check of every screen per language and width. | 9 |
 
 To change a skill or add a topic, see [CONTRIBUTING.md](https://github.com/unoplatform/studio/blob/main/CONTRIBUTING.md).
 

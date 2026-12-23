@@ -6,7 +6,7 @@ Hot Testing tests are MSTest tests that live in the app's own project and run in
 
 ## Turn the feature on
 
-1. Read the Uno.Sdk version in `global.json` (`msbuild-sdks`). `HotTesting` needs `7.1.0-dev.44` or later: an older SDK fails with `Unable to parse 'hottesting' to a known Uno Feature`. There, add neither feature nor tests: offer to update the Uno.Sdk, or a one-off check with the `uno_app_*` workflow.
+1. Read the Uno.Sdk version in `global.json` (`msbuild-sdks`). `HotTesting` needs `7.1.0-dev.44` or later; older ones fail with `Unable to parse 'hottesting' to a known Uno Feature`. There, add neither feature nor tests: offer to update the Uno.Sdk, or a one-off check with the `uno_app_*` workflow.
 2. Read `<UnoFeatures>` in the app's `.csproj`. If `HotTesting` is missing, add it.
 3. Never add `Uno.HotTesting` or an MSTest package as a `PackageReference`, and never `dotnet add package` them. The feature references `Uno.HotTesting`, which brings `MSTest.TestFramework`, with `PrivateAssets="all"` in builds where `Optimize` isn't `true` (Debug); a hand-added reference ships in Release.
 4. If the `.csproj` or a `Directory.Build.props` sets `<UnoDisableHotTesting>true</UnoDisableHotTesting>`, the feature is off: ask the user before removing it.
@@ -25,12 +25,12 @@ WinAppSDK targets never get Hot Testing: run the tests on desktop, WebAssembly, 
 
 | The test | Kind | Class attribute | One method |
 |---|---|---|---|
-| Shows a control, a `UserControl` or a page by itself, with data the test sets | Control test | `[ControlTestClass]` | `[ControlTestMethod]` |
+| Shows a control, a `UserControl` or a page by itself, with test data | Control test | `[ControlTestClass]` | `[ControlTestMethod]` |
 | Starts the whole app and goes through it as a user does | App test | `[AppTestClass]` | `[AppTestMethod]` |
 
-- Use these attributes in place of `[TestClass]` and `[TestMethod]`. A plain `[TestMethod]` that touches the UI runs off the UI thread, and nothing it showed is cleaned up.
+- Use these attributes in place of `[TestClass]` and `[TestMethod]`. A plain `[TestMethod]` that uses `.Canvas` or `.App` fails, and the build warns with HT0001: change the attribute as its fix does, never suppress it.
 - Under `[ControlTestClass]` or `[AppTestClass]`, a plain `[TestMethod]`, with `[DataRow]` or not, runs as that kind.
-- Keep plain `[TestClass]` / `[TestMethod]` for logic with no UI, such as a converter or a model's validation.
+- Keep plain `[TestClass]` / `[TestMethod]` for logic with no UI, such as a converter.
 - `HotTestingContext.Current` gives the test its context: `.Canvas` for control tests, `.App` for app tests. Use the class's `public TestContext TestContext { get; set; }` property for `TestContext.CancellationToken`.
 
 Add `using Uno.HotTesting;` and `using Microsoft.VisualStudio.TestTools.UnitTesting;` to each test file, and `using Microsoft.UI.Xaml.Automation.Peers;` for automation peers.

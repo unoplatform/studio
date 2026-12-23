@@ -40,7 +40,7 @@ Verify behaviour on a Debug build with the App MCP. Use a Release build only whe
 | `uno_health` problems, missing app tools, licensing tiers and the Community fallbacks | `references/availability.md` |
 | Release builds, CI, or no App MCP: what Windows UI Automation and Android `uiautomator` expose, finding, acting and asserting through them | `references/without-app-mcp.md` |
 | Write tests that live in the app and run inside it (Hot Testing): turn on the `HotTesting` feature, the `Tests` folder, choosing a control or app test, control tests, `[ControlTestClass]`/`[AppTestClass]` | `references/hot-testing.md` |
-| A Hot Testing app test: start the whole app, find and act on its elements, clear its static state | `references/hot-testing-app.md` |
+| A Hot Testing app test: start the whole app, find and act on its elements, clear its static state, replace a service with `WithServices` | `references/hot-testing-app.md` |
 | A pass over every screen of a desktop app, per language and window width: text cut off, overlaps, unnamed controls, resource keys on screen, a PNG and the strings of each screen (`assets/PageCheck.cs`, `assets/page-check.cs`) | `references/page-check.md` |
 
 ## Critical rules

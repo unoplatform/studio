@@ -25,7 +25,7 @@ The agent also loads it after any UI change it made, when the App MCP tools are 
 | `availability` | App MCP health problems, missing app tools, the license tiers and what to use instead of a tool your license does not include |
 | `without-app-mcp` | Release builds, CI, or no App MCP: finding, acting and asserting through Windows UI Automation and Android `uiautomator` |
 | `hot-testing` | Tests written inside the app: turning on the `HotTesting` feature and the Uno.Sdk version it needs, the tests folder, choosing a control or app test, control tests |
-| `hot-testing-app` | Hot Testing app tests: starting the whole app, acting on it as a user does, clearing its static state |
+| `hot-testing-app` | Hot Testing app tests: starting the whole app, acting on it as a user does, clearing its static state, replacing a service for one run |
 | `page-check` | A pass over every screen of a desktop app, per language and window width: text cut off, overlaps, unnamed controls, resource keys on screen, with a screenshot and the strings of each screen |
 
 ## Requirements
